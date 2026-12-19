@@ -1,62 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>סיור גלילות – ציוד ניידת</title>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1e3a5f">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <h1>סיור גלילות</h1>
-  <p>טופס בדיקת ציוד בניידת</p>
-</header>
-<main>
-  <section class="card" id="details">
-    <label>תאריך ושעה <input id="datetime" readonly></label>
-    <label>מס' ניידת <input id="car" inputmode="numeric" autocomplete="off"></label>
-    <label>יח"ס <input id="unit" autocomplete="off"></label>
-    <label>ראש צוות + שותף <input id="crew" autocomplete="off"></label>
-    <label>קוד קריאה <input id="callcode" autocomplete="off"></label>
-  </section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>סיור גלילות – ציוד ניידת</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1e3a5f" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+  </head>
+  <body>
+    <header>
+      <h1>סיור גלילות</h1>
+      <p>טופס בדיקת ציוד בניידת</p>
+    </header>
+    <main>
+      <section class="card" id="details">
+        <label>תאריך ושעה <input id="datetime" readonly /></label>
+        <label>מס' ניידת <input id="car" inputmode="numeric" autocomplete="off" /></label>
+        <label>יח"ס <input id="unit" autocomplete="off" /></label>
+        <label>ראש צוות + שותף <input id="crew" autocomplete="off" /></label>
+        <label>קוד קריאה <input id="callcode" autocomplete="off" /></label>
+      </section>
 
-  <div id="groups"></div>
+      <div id="groups"></div>
 
-  <section class="card">
-    <h2>סימון נזקים בניידת</h2>
-    <p class="hint">גע ברכב כדי לסמן נזק/מכה. גע שוב בסימון כדי להסירו.</p>
-    <div class="cars">
-      <div><div class="side">שמאל</div><svg id="carLeft" viewBox="0 0 300 140" data-side="left"></svg></div>
-      <div><div class="side">ימין</div><svg id="carRight" viewBox="0 0 300 140" data-side="right"></svg></div>
-    </div>
-  </section>
+      <section class="card">
+        <h2>סימון נזקים בניידת</h2>
+        <p class="hint">גע ברכב כדי לסמן נזק/מכה. גע שוב בסימון כדי להסירו.</p>
+        <div class="cars">
+          <div>
+            <div class="side">שמאל</div>
+            <svg id="carLeft" viewBox="0 0 300 140" data-side="left"></svg>
+          </div>
+          <div>
+            <div class="side">ימין</div>
+            <svg id="carRight" viewBox="0 0 300 140" data-side="right"></svg>
+          </div>
+        </div>
+      </section>
 
-  <section class="card">
-    <h2>הערות</h2>
-    <textarea id="comments" rows="5" placeholder="חוסר, אובדן, מכה חדשה ברכב או כל הערה אחרת…"></textarea>
-    <p class="warn">על כל חוסר / אובדן / מכה חדשה ברכב <u>יש לעדכן את ראש המשמרת טרם היציאה לשטח</u> למען הסר ספק! באחריות קצין היחידה / ראש המשמרת לעדכן ע"י קש"ק על פערים בזמן אמת.</p>
-  </section>
+      <section class="card">
+        <h2>הערות</h2>
+        <textarea
+          id="comments"
+          rows="5"
+          placeholder="חוסר, אובדן, מכה חדשה ברכב או כל הערה אחרת…"
+        ></textarea>
+        <p class="warn">
+          על כל חוסר / אובדן / מכה חדשה ברכב <u>יש לעדכן את ראש המשמרת טרם היציאה לשטח</u> למען הסר
+          ספק! באחריות קצין היחידה / ראש המשמרת לעדכן ע"י קש"ק על פערים בזמן אמת.
+        </p>
+      </section>
 
-  <div class="actions">
-    <button id="save" class="primary">שמור טופס</button>
-    <button id="shareImg">שתף כתמונה</button>
-    <button id="dlImg">הורד תמונה</button>
-    <button id="share">העתק כטקסט</button>
-    <button id="print">הדפס</button>
-    <button id="reset" class="danger">טופס חדש</button>
-  </div>
+      <div class="actions">
+        <button id="save" class="primary">שמור טופס</button>
+        <button id="shareImg">שתף כתמונה</button>
+        <button id="dlImg">הורד תמונה</button>
+        <button id="share">העתק כטקסט</button>
+        <button id="print">הדפס</button>
+        <button id="reset" class="danger">טופס חדש</button>
+      </div>
 
-  <section class="card">
-    <h2>טפסים שמורים</h2>
-    <ul id="history"></ul>
-  </section>
-</main>
-<div id="toast" role="status"></div>
-<script src="image.js"></script>
-<script src="app.js"></script>
-</body>
+      <section class="card">
+        <h2>טפסים שמורים</h2>
+        <ul id="history"></ul>
+      </section>
+    </main>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

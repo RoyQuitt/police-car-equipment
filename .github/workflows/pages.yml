@@ -18,22 +18,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Collect site files
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Stamp service worker
         run: |
-          # Publish everything except repo/meta files, so new files never need to be listed here.
-          mkdir _site
-          tar --exclude=./.git --exclude=./.github --exclude=./.claude --exclude=./.gitignore \
-              --exclude=./README.md --exclude=./docs --exclude=./node_modules --exclude=./_site \
-              -cf - . | tar -xf - -C _site
-          # Generate the service worker's precache list from the published files
+          # Generate the precache list from the built files (no hand-kept list)
           # and version the cache by commit so every deploy refreshes it.
-          cd _site
+          cd dist
           FILES=$(find . -type f ! -name sw.js | sort | sed "s|.*|'&'|" | paste -sd, -)
-          sed -i "s|^const FILES = .*|const FILES = ['./', ${FILES}];|; s|^const CACHE = .*|const CACHE = 'car-equip-${GITHUB_SHA::7}';|" sw.js
-          grep -q "car-equip-${GITHUB_SHA::7}" sw.js && head -2 sw.js
+          sed -i "s|^const PRECACHE = .*|const PRECACHE = ['./', ${FILES}];|; s|^const CACHE = .*|const CACHE = 'car-equip-${GITHUB_SHA::7}';|" sw.js
+          grep -q "car-equip-${GITHUB_SHA::7}" sw.js && grep -q "^const PRECACHE = \['./', " sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4
