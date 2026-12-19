@@ -1,1 +1,31 @@
 # police-car-equipment
+
+Hebrew (RTL) installable PWA for filling out a police patrol car equipment checklist:
+✓/✗ per item with notes, tap-to-mark damage on car drawings, comments, draft autosave,
+saved-forms history, copy as text, print, and share/download as a PNG image. Works offline.
+
+Built with Vite + TypeScript (strict). Data is stored only in the browser (`localStorage`).
+
+## Commands
+
+```sh
+npm ci              # install
+npm run dev         # dev server
+npm run build       # typecheck + production build into dist/
+npm run preview     # serve the production build
+npm run typecheck   # tsc --noEmit
+npm run lint        # ESLint
+npm run format      # Prettier
+npm test            # Vitest unit tests
+```
+
+## Layout
+
+- `src/data/` – equipment groups
+- `src/state/` – form model/transitions, store, `localStorage` wrapper
+- `src/ui/` – DOM rendering (checklist, car damage marks, history, toast/confirm)
+- `src/export/` – text summary, PNG renderer, car SVG, share/download
+- `src/styles/` – CSS
+- `public/` – icons, web manifest and service worker (copied as-is)
+
+Pushes to `main` are built and deployed to GitHub Pages by `.github/workflows/pages.yml`.
