@@ -103,9 +103,21 @@ function renderHistory(){
     li.innerHTML=`<span>${fmt(f.created)} · ניידת ${f.car||'?'}${bad?` · <b style="color:#b91c1c">${bad} חוסרים</b>`:''}</span><span></span>`;
     const v=document.createElement('button');v.textContent='שתף';v.onclick=()=>{const t=summary(f);navigator.share?navigator.share({text:t}).catch(()=>{}):navigator.clipboard.writeText(t).then(()=>toast('הועתק'))};
     const d=document.createElement('button');d.textContent='מחק';d.onclick=()=>{if(confirm('למחוק?')){h.splice(i,1);localStorage.setItem(HKEY,JSON.stringify(h));renderHistory()}};
-    li.lastChild.append(v,d);ul.append(li);
+    const im=document.createElement('button');im.textContent='תמונה';im.onclick=()=>shareImage(f);
+    li.lastChild.append(im,v,d);ul.append(li);
   });
 }
+
+async function imageBlob(f){return new Promise(r=>renderFormImage(f,GROUPS,carSvg,fmt).then(c=>c.toBlob(r,'image/png')))}
+const imgName=f=>`ציוד-ניידת-${f.car||'x'}-${f.created.slice(0,10)}.png`;
+async function shareImage(f){
+  const blob=await imageBlob(f),file=new File([blob],imgName(f),{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'בדיקת ציוד ניידת'});return}catch(e){if(e.name==='AbortError')return}}
+  downloadBlob(blob,imgName(f));toast('התמונה ירדה למכשיר');
+}
+function downloadBlob(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('#shareImg').onclick=()=>shareImage(form);
+$('#dlImg').onclick=async()=>{downloadBlob(await imageBlob(form),imgName(form));toast('התמונה ירדה למכשיר')};
 
 render();renderHistory();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
