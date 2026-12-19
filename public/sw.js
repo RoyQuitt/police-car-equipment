@@ -1,20 +1,18 @@
-// Offline support for the built app. Asset file names are content-hashed by the build,
-// so instead of a hard-coded list we precache whatever index.html references and
-// cache everything else at runtime (cache-first). Bump CACHE to invalidate old caches.
-const CACHE = 'car-equip-v3';
-const STATIC = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
-
-async function precache() {
-  const cache = await caches.open(CACHE);
-  const res = await fetch('./', { cache: 'reload' });
-  const html = await res.clone().text();
-  await cache.put('./', res);
-  const assets = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)].map((m) => m[1]);
-  await cache.addAll([...STATIC.slice(1), ...assets]);
-}
+// Offline support. CACHE and PRECACHE are rewritten at deploy time (see the
+// "Stamp service worker" step in .github/workflows/pages.yml): PRECACHE becomes the list of
+// built files and CACHE gets the commit id, so every deploy refreshes the cache.
+const CACHE = 'car-equip-dev';
+const PRECACHE = ['./'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(precache());
+  // cache: 'reload' bypasses the HTTP cache; one failing file must not block the update
+  e.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) =>
+        Promise.all(PRECACHE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => undefined))),
+      ),
+  );
   self.skipWaiting();
 });
 
@@ -27,33 +25,19 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// Network first, so updates show up as soon as the phone is online; the cache is the offline fallback.
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
-  if (req.mode === 'navigate') {
-    // network-first so new deployments show up; fall back to the cached shell offline
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./', copy));
-          return res;
-        })
-        .catch(() => caches.match('./').then((r) => r || caches.match(req))),
-    );
-    return;
-  }
   e.respondWith(
-    caches.match(req).then(
-      (hit) =>
-        hit ||
-        fetch(req).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        }),
-    ),
+    fetch(req, { cache: 'no-cache' })
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./'))),
   );
 });

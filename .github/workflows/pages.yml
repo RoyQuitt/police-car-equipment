@@ -27,6 +27,14 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Stamp service worker
+        run: |
+          # Generate the precache list from the built files (no hand-kept list)
+          # and version the cache by commit so every deploy refreshes it.
+          cd dist
+          FILES=$(find . -type f ! -name sw.js | sort | sed "s|.*|'&'|" | paste -sd, -)
+          sed -i "s|^const PRECACHE = .*|const PRECACHE = ['./', ${FILES}];|; s|^const CACHE = .*|const CACHE = 'car-equip-${GITHUB_SHA::7}';|" sw.js
+          grep -q "car-equip-${GITHUB_SHA::7}" sw.js && grep -q "^const PRECACHE = \['./', " sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
