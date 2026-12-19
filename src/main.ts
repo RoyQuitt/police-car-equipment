@@ -42,7 +42,11 @@ function refreshHistory(): void {
     onShare: (f) => void shareText(f, 'הועתק'),
     onDelete: (i) => {
       if (!confirmDialog('למחוק?')) return;
-      history = history.filter((_, idx) => idx !== i);
+      const target = JSON.stringify(history[i]);
+      // re-read storage first so a form saved in another tab is not dropped by this delete
+      history = storage.loadHistory();
+      const at = history.findIndex((f) => JSON.stringify(f) === target);
+      if (at >= 0) history.splice(at, 1);
       storage.saveHistory(history);
       refreshHistory();
     },
@@ -62,8 +66,9 @@ for (const k of TEXT_FIELDS) {
 $('#save').addEventListener('click', () => {
   const unchecked = countUnchecked(store.get(), GROUPS);
   if (unchecked && !confirmDialog(`${unchecked} פריטים לא סומנו. לשמור בכל זאת?`)) return;
-  history = storage.addToHistory(store.get());
-  toast('הטופס נשמר');
+  const result = storage.addToHistory(store.get());
+  history = result.history;
+  toast(result.saved ? 'הטופס נשמר' : 'השמירה נכשלה – אין מקום או שהאחסון חסום במכשיר');
   refreshHistory();
 });
 $('#share').addEventListener('click', () => void shareText(store.get(), 'הועתק ללוח'));

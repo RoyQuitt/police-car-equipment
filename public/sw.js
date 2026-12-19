@@ -10,7 +10,9 @@ self.addEventListener('install', (e) => {
     caches
       .open(CACHE)
       .then((c) =>
-        Promise.all(PRECACHE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => undefined))),
+        Promise.all(
+          PRECACHE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => undefined)),
+        ),
       ),
   );
   self.skipWaiting();
@@ -32,12 +34,21 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(req, { cache: 'no-cache' })
       .then((res) => {
-        if (res.ok) {
+        if (res.status === 200) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(req, copy));
+          caches
+            .open(CACHE)
+            .then((c) => c.put(req, copy))
+            .catch(() => undefined);
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./'))),
+      .catch(() =>
+        caches
+          .match(req, { ignoreSearch: true })
+          // only pages fall back to the app shell; a missing script or style must not get HTML
+          .then((r) => r || (req.mode === 'navigate' ? caches.match('./') : undefined))
+          .then((r) => r || Response.error()),
+      ),
   );
 });
