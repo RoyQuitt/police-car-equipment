@@ -3,7 +3,7 @@ const FILES = ['./', './index.html', './app.js', './image.js', './style.css', '.
 
 self.addEventListener('install', e => {
   // cache: 'reload' bypasses the HTTP cache so a new version never stores stale files
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, {cache: 'reload'})))));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(u => c.add(new Request(u, {cache: 'reload'})).catch(() => {})))));
   self.skipWaiting();
 });
 

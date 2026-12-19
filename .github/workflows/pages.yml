@@ -20,9 +20,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Collect site files
         run: |
+          # Publish everything except repo/meta files, so new files never need to be listed here.
           mkdir _site
-          cp index.html app.js image.js style.css sw.js manifest.webmanifest _site/
-          cp -r icons _site/
+          tar --exclude=./.git --exclude=./.github --exclude=./.claude --exclude=./.gitignore \
+              --exclude=./README.md --exclude=./docs --exclude=./node_modules --exclude=./_site \
+              -cf - . | tar -xf - -C _site
+          # Generate the service worker's precache list from the published files
+          # and version the cache by commit so every deploy refreshes it.
+          cd _site
+          FILES=$(find . -type f ! -name sw.js | sort | sed "s|.*|'&'|" | paste -sd, -)
+          sed -i "s|^const FILES = .*|const FILES = ['./', ${FILES}];|; s|^const CACHE = .*|const CACHE = 'car-equip-${GITHUB_SHA::7}';|" sw.js
+          grep -q "car-equip-${GITHUB_SHA::7}" sw.js && head -2 sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
