@@ -27,5 +27,8 @@ npm test            # Vitest unit tests
 - `src/export/` – text summary, PNG renderer, car SVG, share/download
 - `src/styles/` – CSS
 - `public/` – icons, web manifest and service worker (copied as-is)
+- `public/install.html` – Hebrew install guide for iPhone and Android, served at `/install.html`
+- `docs/install/` – the same guide as two pictures to forward; screenshots of `#iphone` and
+  `#android` at 560px wide, 2x. They name no web address, so they survive a domain change
 
 Pushes to `main` are built and deployed to GitHub Pages by `.github/workflows/pages.yml`.
