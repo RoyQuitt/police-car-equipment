@@ -48,6 +48,20 @@
         border-radius: 10px;
         text-decoration: none;
       }
+      .open {
+        padding: 12px 16px;
+        background: #fff4d6;
+        font-weight: 600;
+      }
+      .open a {
+        display: block;
+        margin-top: 8px;
+        padding: 12px;
+        border-radius: 10px;
+        background: var(--navy);
+        color: #fff;
+        text-align: center;
+      }
       .guide {
         background: #fff;
         margin-bottom: 20px;
@@ -270,7 +284,11 @@
         <a href="./">לאפליקציה</a>
       </nav>
 
-      <section class="guide" id="iphone">
+      <p class="open" id="iphone">
+        זה דף הסבר. מתקינים מתוך האפליקציה, לא מכאן:
+        <a href="./" target="_blank" rel="noopener">פתיחת האפליקציה בלשונית חדשה</a>
+      </p>
+      <section class="guide" data-phone="iphone">
         <header>
           <img src="./icons/icon-192.png" alt="" />
           <div>
@@ -281,7 +299,7 @@
         <ol>
           <li>
             <p>
-              <span class="n">1.</span> פותחים את הקישור שקיבלתם ב־<b>Safari</b>
+              <span class="n">1.</span> פותחים את הקישור לאפליקציה ב־<b>Safari</b>
               <small>הקישור נפתח בתוך אפליקציה אחרת? פותחים אותו ב־Safari.</small>
             </p>
             <div class="phone" aria-hidden="true">
@@ -363,7 +381,11 @@
         </p>
       </section>
 
-      <section class="guide" id="android">
+      <p class="open" id="android">
+        זה דף הסבר. מתקינים מתוך האפליקציה, לא מכאן:
+        <a href="./" target="_blank" rel="noopener">פתיחת האפליקציה בלשונית חדשה</a>
+      </p>
+      <section class="guide" data-phone="android">
         <header>
           <img src="./icons/icon-192.png" alt="" />
           <div>
@@ -374,7 +396,7 @@
         <ol>
           <li>
             <p>
-              <span class="n">1.</span> פותחים את הקישור שקיבלתם ב־<b>Chrome</b>
+              <span class="n">1.</span> פותחים את הקישור לאפליקציה ב־<b>Chrome</b>
               <small>הקישור נפתח בדפדפן אחר? פותחים אותו ב־Chrome.</small>
             </p>
             <div class="phone" aria-hidden="true">
