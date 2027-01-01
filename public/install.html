@@ -115,132 +115,16 @@
         color: var(--navy);
         font-weight: 800;
       }
-      /* Drawn phone screens. Only the app picture inside them is a real screenshot. */
+      /* Drawn phone screens, made by docs/install/source/render.cjs */
       .phone {
         order: -1;
-        height: 270px;
-        border: 5px solid #1f2937;
-        border-radius: 24px;
-        overflow: hidden;
-        background: #fff;
-        display: flex;
-        flex-direction: column;
-        font-size: 0.86rem;
-        position: relative;
-      }
-      .phone .app {
-        flex: 1;
-        min-height: 0;
-        background: url('./install/app.jpg') top center / 100% auto no-repeat;
-      }
-      .bar {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 9px 10px;
-        background: #eceef2;
-      }
-      .bar .addr {
-        flex: 1;
-        height: 26px;
-        border-radius: 13px;
-        background: #fff;
-        text-align: center;
-        line-height: 26px;
-        color: var(--muted);
-        font-size: 0.78rem;
-      }
-      .bar svg,
-      .row svg {
-        width: 24px;
-        height: 24px;
-        flex: none;
-        fill: none;
-        stroke: #111;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      svg .dot {
-        fill: #111;
-        stroke: none;
-      }
-      .tap {
-        outline: 3px solid var(--tap);
-        outline-offset: 2px;
-        border-radius: 8px;
-      }
-      .dim {
-        background: #9aa3af;
-      }
-      .sheet {
-        margin-top: auto;
-        background: #f4f5f7;
-        border-radius: 16px 16px 0 0;
-        padding: 12px;
-        display: grid;
-        gap: 8px;
-      }
-      .menu {
-        margin: 6px;
-        background: #fff;
-        border-radius: 10px;
-        padding: 10px;
-        display: grid;
-        gap: 8px;
-      }
-      .row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        min-height: 38px;
-        padding: 6px 9px;
-        background: #fff;
-        border-radius: 8px;
-        font-weight: 600;
-        line-height: 1.2;
-      }
-      .blank::before {
-        content: '';
-        width: 55%;
-        height: 9px;
-        border-radius: 5px;
-        background: #dde1e7;
-      }
-      .id {
-        justify-content: flex-start;
-      }
-      .id img {
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
-      }
-      .switch {
-        width: 38px;
-        height: 23px;
-        border-radius: 12px;
-        background: #22a152;
-        flex: none;
-        position: relative;
-      }
-      .switch::after {
-        content: '';
-        position: absolute;
-        width: 19px;
-        height: 19px;
-        border-radius: 50%;
-        background: #fff;
-        inset-block-start: 2px;
-        inset-inline-end: 2px;
-      }
-      .btn {
-        justify-self: end;
-        padding: 7px 18px;
-        border-radius: 18px;
-        background: #1d5fd1;
-        color: #fff;
-        font-weight: 700;
+        display: block;
+        width: 100%;
+        max-width: 270px;
+        height: auto;
+        margin: 0 auto;
+        border: 5px solid #16181c;
+        border-radius: 34px;
       }
       .done {
         margin: 0 16px;
@@ -302,70 +186,55 @@
               <span class="n">1.</span> פותחים את הקישור לאפליקציה ב־<b>Safari</b>
               <small>הקישור נפתח בתוך אפליקציה אחרת? פותחים אותו ב־Safari.</small>
             </p>
-            <div class="phone" aria-hidden="true">
-              <div class="app"></div>
-              <div class="bar"><span class="addr">כתובת האתר</span></div>
-            </div>
+            <img
+              class="phone"
+              src="./install/iphone-1.webp"
+              width="720"
+              height="1440"
+              alt="האפליקציה פתוחה ב־Safari"
+            />
           </li>
           <li>
             <p>
-              <span class="n">2.</span> לוחצים על כפתור התפריט ליד הכתובת, ואז על <b>שיתוף</b>
-              <small>רואים כבר את כפתור השיתוף (ריבוע עם חץ)? לוחצים ישר עליו.</small>
+              <span class="n">2.</span> לוחצים על <b>שלושת הקווים</b> ליד הכתובת, ואז על
+              <b>שיתוף</b>
+              <small
+                >ב־iOS 26 יש שם שלוש נקודות. רואים כבר כפתור שיתוף (ריבוע עם חץ)? לוחצים ישר
+                עליו.</small
+              >
             </p>
-            <div class="phone" aria-hidden="true">
-              <div class="app"></div>
-              <div class="menu" style="background: #f4f5f7">
-                <div class="row tap">
-                  שיתוף
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 15V3M8 6.5 12 3l4 3.5M8 10H5v11h14V10h-3" />
-                  </svg>
-                </div>
-                <div class="row blank"></div>
-              </div>
-              <div class="bar">
-                <span class="addr">כתובת האתר</span>
-                <svg class="tap" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9" /></svg>
-                <span>או</span>
-                <svg class="tap" viewBox="0 0 24 24">
-                  <circle class="dot" cx="5" cy="12" r="2" />
-                  <circle class="dot" cx="12" cy="12" r="2" />
-                  <circle class="dot" cx="19" cy="12" r="2" />
-                </svg>
-              </div>
-            </div>
+            <img
+              class="phone"
+              src="./install/iphone-2.webp"
+              width="720"
+              height="1440"
+              alt="תפריט העמוד פתוח, והאפשרות שיתוף מסומנת"
+            />
           </li>
           <li>
             <p>
               <span class="n">3.</span> גוללים למטה ולוחצים על <b>הוספה למסך הבית</b>
               <small>לא רואים? לוחצים על החץ למטה שפותח את שאר הרשימה.</small>
             </p>
-            <div class="phone dim" aria-hidden="true">
-              <div class="sheet">
-                <div class="row blank"></div>
-                <div class="row blank"></div>
-                <div class="row tap">
-                  הוספה למסך הבית
-                  <svg viewBox="0 0 24 24">
-                    <rect x="4" y="4" width="16" height="16" rx="4" />
-                    <path d="M12 8.5v7M8.5 12h7" />
-                  </svg>
-                </div>
-                <div class="row blank"></div>
-              </div>
-            </div>
+            <img
+              class="phone"
+              src="./install/iphone-3.webp"
+              width="720"
+              height="1440"
+              alt="רשימת השיתוף, והאפשרות הוספה למסך הבית מסומנת"
+            />
           </li>
           <li>
             <p>
               <span class="n">4.</span> משאירים את <b>פתיחה ביישום רשת</b> דלוק ולוחצים <b>הוסף</b>
             </p>
-            <div class="phone dim" aria-hidden="true">
-              <div class="sheet">
-                <span class="btn tap">הוסף</span>
-                <div class="row id"><img src="./icons/icon-192.png" alt="" /> ציוד ניידת</div>
-                <div class="row">פתיחה ביישום רשת <span class="switch"></span></div>
-              </div>
-            </div>
+            <img
+              class="phone"
+              src="./install/iphone-4.webp"
+              width="720"
+              height="1440"
+              alt="מסך ההוספה, והכפתור הוסף מסומן"
+            />
           </li>
         </ol>
         <div class="done">
@@ -375,10 +244,7 @@
             הטפסים נשמרים רק בטלפון שלכם. טופס שמילאתם קודם ב־Safari לא יופיע באפליקציה.
           </p>
         </div>
-        <p class="note">
-          מסך האפליקציה בתמונות הוא צילום אמיתי. התפריטים הם איור, ועשויים להיראות מעט אחרת בטלפון
-          שלכם.
-        </p>
+        <p class="note">מסכי הטלפון הם הדמיה, ועשויים להיראות מעט אחרת אצלכם.</p>
       </section>
 
       <p class="open" id="android">
@@ -399,55 +265,49 @@
               <span class="n">1.</span> פותחים את הקישור לאפליקציה ב־<b>Chrome</b>
               <small>הקישור נפתח בדפדפן אחר? פותחים אותו ב־Chrome.</small>
             </p>
-            <div class="phone" aria-hidden="true">
-              <div class="bar"><span class="addr">כתובת האתר</span></div>
-              <div class="app"></div>
-            </div>
+            <img
+              class="phone"
+              src="./install/android-1.webp"
+              width="720"
+              height="1440"
+              alt="האפליקציה פתוחה ב־Chrome"
+            />
           </li>
           <li>
             <p><span class="n">2.</span> לוחצים על <b>שלוש הנקודות</b> ליד הכתובת</p>
-            <div class="phone" aria-hidden="true">
-              <div class="bar">
-                <span class="addr">כתובת האתר</span>
-                <svg class="tap" viewBox="0 0 24 24">
-                  <circle class="dot" cx="12" cy="5" r="2" />
-                  <circle class="dot" cx="12" cy="12" r="2" />
-                  <circle class="dot" cx="12" cy="19" r="2" />
-                </svg>
-              </div>
-              <div class="app"></div>
-            </div>
+            <img
+              class="phone"
+              src="./install/android-2.webp"
+              width="720"
+              height="1440"
+              alt="שלוש הנקודות בסרגל העליון מסומנות"
+            />
           </li>
           <li>
             <p>
-              <span class="n">3.</span> לוחצים על <b>התקנה ויצירת קיצור דרך</b>
+              <span class="n">3.</span> גוללים למטה ולוחצים על <b>התקנה ויצירת קיצור דרך</b>
               <small>בגרסאות ישנות יותר כתוב: הוספה למסך הבית.</small>
             </p>
-            <div class="phone dim" aria-hidden="true">
-              <div class="menu">
-                <div class="row blank"></div>
-                <div class="row blank"></div>
-                <div class="row tap">
-                  התקנה ויצירת קיצור דרך
-                  <svg viewBox="0 0 24 24">
-                    <path d="M13 3H7v18h10v-7M17 3v7M14 7.5l3 3 3-3" />
-                  </svg>
-                </div>
-                <div class="row blank"></div>
-              </div>
-            </div>
+            <img
+              class="phone"
+              src="./install/android-3.webp"
+              width="720"
+              height="1440"
+              alt="התפריט פתוח, והאפשרות התקנה ויצירת קיצור דרך מסומנת"
+            />
           </li>
           <li>
             <p>
               <span class="n">4.</span> לוחצים על <b>התקנה</b>
               <small>אם מופיעה עוד שאלה במסך, מאשרים אותה.</small>
             </p>
-            <div class="phone dim" aria-hidden="true">
-              <div class="sheet">
-                <div class="row id"><img src="./icons/icon-192.png" alt="" /> ציוד ניידת</div>
-                <span class="btn tap">התקנה</span>
-              </div>
-            </div>
+            <img
+              class="phone"
+              src="./install/android-4.webp"
+              width="720"
+              height="1440"
+              alt="חלונית ההתקנה, והאפשרות התקנה מסומנת"
+            />
           </li>
         </ol>
         <div class="done">
@@ -457,10 +317,7 @@
             לא רואים אותו במסך הבית? מחפשים ברשימת האפליקציות. הטפסים נשמרים רק בטלפון שלכם.
           </p>
         </div>
-        <p class="note">
-          מסך האפליקציה בתמונות הוא צילום אמיתי. התפריטים הם איור, ועשויים להיראות מעט אחרת בטלפון
-          שלכם.
-        </p>
+        <p class="note">מסכי הטלפון הם הדמיה, ועשויים להיראות מעט אחרת אצלכם.</p>
       </section>
     </main>
   </body>
