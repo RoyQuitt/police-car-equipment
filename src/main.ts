@@ -5,6 +5,8 @@ import { formatDateTime } from './format';
 import {
   blankForm,
   countUnchecked,
+  isBlank,
+  sameForm,
   setField,
   setNote,
   toggleMark,
@@ -75,11 +77,19 @@ $('#share').addEventListener('click', () => void shareText(store.get(), 'הוע�
 $('#shareImg').addEventListener('click', () => void shareImage(store.get()));
 $('#dlImg').addEventListener('click', () => void downloadImage(store.get()));
 $('#print').addEventListener('click', () => window.print());
-$('#reset').addEventListener('click', () => {
-  if (confirmDialog('להתחיל טופס חדש? הטופס הנוכחי שלא נשמר יימחק.')) {
-    store.update(() => blankForm());
-  }
-});
+
+function startNewForm(): void {
+  const form = store.get();
+  // ask only when filled-in details would be lost; re-read storage in case another tab saved it
+  const safe = isBlank(form) || storage.loadHistory().some((f) => sameForm(f, form));
+  if (!safe && !confirmDialog('להתחיל טופס חדש? הטופס הנוכחי לא נשמר, ומה שמילאתם בו יימחק.'))
+    return;
+  store.update(() => blankForm());
+  window.scrollTo(0, 0);
+  toast('נפתח טופס חדש');
+}
+$('#newForm').addEventListener('click', startNewForm);
+$('#reset').addEventListener('click', startNewForm);
 
 render();
 refreshHistory();

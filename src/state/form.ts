@@ -1,4 +1,5 @@
 import { GROUPS, itemId } from '../data/groups';
+import { TEXT_FIELDS } from '../types';
 import type { Form, Group, ItemStatus, Side, TextField } from '../types';
 
 /** Radius (in SVG units) within which a tap hits an existing damage mark. */
@@ -48,3 +49,30 @@ export const countDone = (form: Form, groupIndex: number, group: Group): number 
 
 export const countBad = (form: Form): number =>
   Object.values(form.items).filter((v) => v === 'bad').length;
+
+const filled = (entries: Record<string, string>): [string, string][] =>
+  Object.entries(entries)
+    .filter(([, v]) => v.trim())
+    .sort(([a], [b]) => (a < b ? -1 : 1));
+
+/** True when the officer has not filled in anything that could be lost. */
+export const isBlank = (form: Form): boolean =>
+  TEXT_FIELDS.every((k) => !form[k].trim()) &&
+  !filled(form.items).length &&
+  !filled(form.notes).length &&
+  !form.marks.left.length &&
+  !form.marks.right.length;
+
+/** True when both hold the same details; cleared entries and key order do not count. */
+export const sameForm = (a: Form, b: Form): boolean => {
+  const key = (f: Form): string =>
+    JSON.stringify([
+      f.created,
+      TEXT_FIELDS.map((k) => f[k]),
+      filled(f.items),
+      filled(f.notes),
+      f.marks.left.map((m) => [m.x, m.y]),
+      f.marks.right.map((m) => [m.x, m.y]),
+    ]);
+  return key(a) === key(b);
+};
