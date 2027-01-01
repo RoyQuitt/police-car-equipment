@@ -25,6 +25,7 @@ header {
   text-align: center;
   padding: 14px 10px;
   padding-top: max(14px, env(safe-area-inset-top));
+  position: relative;
 }
 header h1 {
   margin: 0;
@@ -38,6 +39,21 @@ main {
   max-width: 720px;
   margin: 0 auto;
   padding: 10px;
+}
+#install {
+  position: absolute;
+  inset-inline-end: 8px;
+  bottom: 14px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid #fff9;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 .card {
   background: #fff;

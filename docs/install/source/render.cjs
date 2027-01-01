@@ -44,7 +44,7 @@ const address = process.argv[2];
   }
 
   const guide = await open('public/install.html', 560);
-  await guide.addStyleTag({ content: 'nav, .open { display: none }' });
+  await guide.addStyleTag({ content: 'nav, .open, #share { display: none }' });
   await guide.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
   for (const phone of ['iphone', 'android'])
     await guide
