@@ -3,6 +3,8 @@ import {
   blankForm,
   countBad,
   countUnchecked,
+  isBlank,
+  sameForm,
   setField,
   setNote,
   toggleMark,
@@ -68,5 +70,31 @@ describe('store', () => {
     expect(saved).toEqual(['1', '2']);
     expect(notified).toBe(1);
     expect(store.get().car).toBe('2');
+  });
+});
+
+describe('what a new form would throw away', () => {
+  it('treats an untouched or emptied form as blank', () => {
+    let f = blankForm();
+    expect(isBlank(f)).toBe(true);
+    f = toggleStatus(toggleStatus(f, '0-0', 'ok'), '0-0', 'ok');
+    f = setNote(setField(f, 'car', '  '), '0-0', '');
+    expect(isBlank(f)).toBe(true);
+  });
+
+  it('notices any kind of filled-in detail', () => {
+    const f = blankForm();
+    expect(isBlank(setField(f, 'comments', 'x'))).toBe(false);
+    expect(isBlank(toggleStatus(f, '0-0', 'bad'))).toBe(false);
+    expect(isBlank(setNote(f, '0-0', 'x'))).toBe(false);
+    expect(isBlank(toggleMark(f, 'right', 1, 1))).toBe(false);
+  });
+
+  it('recognises a saved copy, ignoring cleared entries and key order', () => {
+    const saved = toggleStatus(toggleStatus(blankForm(), '0-0', 'ok'), '0-1', 'bad');
+    let f: typeof saved = { ...saved, items: { '0-1': 'bad', '0-0': 'ok', '0-2': '' } };
+    expect(sameForm(f, saved)).toBe(true);
+    f = setNote(f, '0-1', 'x');
+    expect(sameForm(f, saved)).toBe(false);
   });
 });

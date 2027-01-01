@@ -40,9 +40,9 @@ main {
   margin: 0 auto;
   padding: 10px;
 }
+#newForm,
 #install {
   position: absolute;
-  inset-inline-end: 8px;
   bottom: 14px;
   min-height: 44px;
   display: flex;
@@ -50,10 +50,28 @@ main {
   padding: 0 10px;
   border: 1px solid #fff9;
   border-radius: 10px;
+  background: none;
   color: #fff;
+  font: inherit;
   font-size: 0.875rem;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
+}
+#newForm {
+  inset-inline-start: 8px;
+  /* stays clear of the centered title; wraps to two lines on the narrowest phones */
+  max-width: calc(50% - 88px);
+}
+@media (max-width: 340px) {
+  #newForm {
+    max-width: 62px;
+  }
+}
+#install {
+  inset-inline-end: 8px;
 }
 .card {
   background: #fff;
