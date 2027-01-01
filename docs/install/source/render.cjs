@@ -22,7 +22,7 @@ const address = process.argv[2];
   if (address) {
     await screens.evaluate((to) => {
       for (const el of document.querySelectorAll('bdi'))
-        if (el.textContent.startsWith('royquitt.github.io')) el.textContent = to;
+        if (el.textContent.startsWith('glilot-nayedet.onrender.com')) el.textContent = to;
     }, address);
   }
   for (const el of await screens.locator('.s').all()) {
