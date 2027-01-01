@@ -115,7 +115,7 @@
         color: var(--navy);
         font-weight: 800;
       }
-      /* Drawn phone screens, made by docs/install/source/render.cjs */
+      /* Android screens are drawn by docs/install/source/render.cjs; iPhone ones are real captures */
       .phone {
         order: -1;
         display: block;
@@ -125,6 +125,13 @@
         margin: 0 auto;
         border: 5px solid #16181c;
         border-radius: 34px;
+      }
+      .en {
+        white-space: nowrap;
+      }
+      .photo {
+        border-width: 2px;
+        border-radius: 18px;
       }
       .done {
         margin: 0 16px;
@@ -183,57 +190,80 @@
         <ol>
           <li>
             <p>
-              <span class="n">1.</span> פותחים את הקישור לאפליקציה ב־<b>Safari</b>
-              <small>הקישור נפתח בתוך אפליקציה אחרת? פותחים אותו ב־Safari.</small>
+              <span class="n">1.</span> פותחים את הקישור לאפליקציה ב־<b>Safari</b
+              ><small>הקישור נפתח בתוך אפליקציה אחרת? פותחים אותו ב־Safari.</small>
             </p>
             <img
-              class="phone"
+              class="phone photo"
               src="./install/iphone-1.webp"
-              width="720"
-              height="1440"
+              width="588"
+              height="720"
               alt="האפליקציה פתוחה ב־Safari"
             />
           </li>
           <li>
             <p>
-              <span class="n">2.</span> לוחצים על <b>שלושת הקווים</b> ליד הכתובת, ואז על
-              <b>שיתוף</b>
-              <small
-                >ב־iOS 26 יש שם שלוש נקודות. רואים כבר כפתור שיתוף (ריבוע עם חץ)? לוחצים ישר
-                עליו.</small
+              <span class="n">2.</span> לוחצים על <b>שלושת הקווים</b> ליד הכתובת<small
+                >ב־iOS 26 יש שם שלוש נקודות. רואים כבר כפתור שיתוף (ריבוע עם חץ)? לוחצים עליו
+                ועוברים לשלב 4.</small
               >
             </p>
             <img
-              class="phone"
+              class="phone photo"
               src="./install/iphone-2.webp"
-              width="720"
-              height="1440"
-              alt="תפריט העמוד פתוח, והאפשרות שיתוף מסומנת"
+              width="588"
+              height="720"
+              alt="שלושת הקווים בסרגל התחתון מסומנים"
             />
           </li>
           <li>
-            <p>
-              <span class="n">3.</span> גוללים למטה ולוחצים על <b>הוספה למסך הבית</b>
-              <small>לא רואים? לוחצים על החץ למטה שפותח את שאר הרשימה.</small>
-            </p>
+            <p><span class="n">3.</span> לוחצים על <b>שיתוף</b> <span class="en">(Share)</span></p>
             <img
-              class="phone"
+              class="phone photo"
               src="./install/iphone-3.webp"
-              width="720"
-              height="1440"
-              alt="רשימת השיתוף, והאפשרות הוספה למסך הבית מסומנת"
+              width="588"
+              height="720"
+              alt="התפריט פתוח, והאפשרות Share מסומנת"
             />
           </li>
           <li>
             <p>
-              <span class="n">4.</span> משאירים את <b>פתיחה ביישום רשת</b> דלוק ולוחצים <b>הוסף</b>
+              <span class="n">4.</span> לוחצים על <b>החץ למטה</b> <span class="en">(View More)</span
+              ><small>לא רואים חץ? גוללים למטה ברשימה.</small>
             </p>
             <img
-              class="phone"
+              class="phone photo"
               src="./install/iphone-4.webp"
-              width="720"
-              height="1440"
-              alt="מסך ההוספה, והכפתור הוסף מסומן"
+              width="588"
+              height="720"
+              alt="רשימת השיתוף, והכפתור View More מסומן"
+            />
+          </li>
+          <li>
+            <p>
+              <span class="n">5.</span> לוחצים על <b>הוספה למסך הבית</b>
+              <span class="en">(Add to Home Screen)</span>
+            </p>
+            <img
+              class="phone photo"
+              src="./install/iphone-5.webp"
+              width="588"
+              height="720"
+              alt="הרשימה המלאה, והאפשרות Add to Home Screen מסומנת"
+            />
+          </li>
+          <li>
+            <p>
+              <span class="n">6.</span> משאירים את <b>פתיחה ביישום רשת</b>
+              <span class="en">(Open as Web App)</span> דלוק ולוחצים <b>הוסף</b>
+              <span class="en">(Add)</span>
+            </p>
+            <img
+              class="phone photo"
+              src="./install/iphone-6.webp"
+              width="588"
+              height="720"
+              alt="מסך ההוספה, המתג Open as Web App והכפתור Add מסומנים"
             />
           </li>
         </ol>
@@ -244,7 +274,10 @@
             הטפסים נשמרים רק בטלפון שלכם. טופס שמילאתם קודם ב־Safari לא יופיע באפליקציה.
           </p>
         </div>
-        <p class="note">מסכי הטלפון הם הדמיה, ועשויים להיראות מעט אחרת אצלכם.</p>
+        <p class="note">
+          צילומי מסך אמיתיים מאייפון באנגלית. אנשי קשר ואפליקציות אישיות הוסתרו. באייפון בעברית
+          השמות מופיעים בעברית, והכפתורים עשויים להיות בצד השני.
+        </p>
       </section>
 
       <p class="open" id="android">

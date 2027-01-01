@@ -1,4 +1,5 @@
-// Renders the install guide pictures. Needs Playwright with Chromium.
+// Renders the drawn Android screens and both install guide pictures. The iPhone screens are
+// real captures (public/install/iphone-*.webp) and need a new recording to change. Needs Playwright with Chromium.
 // Usage: node docs/install/source/render.cjs [address shown in the phone screens]
 //   e.g. node docs/install/source/render.cjs glilot.app
 const { chromium } = require('playwright');

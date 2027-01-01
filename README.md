@@ -28,8 +28,9 @@ npm test            # Vitest unit tests
 - `src/styles/` – CSS
 - `public/` – icons, web manifest and service worker (copied as-is)
 - `public/install.html` – Hebrew install guide for iPhone and Android, served at `/install.html`
-- `docs/install/` – the same guide as two pictures to forward. The phone screens are drawn in
-  `source/screens.html`. They show the web address, so if it changes, run
-  `node docs/install/source/render.cjs <new address>` (needs Playwright) to redo all the pictures
+- `docs/install/` – the same guide as two pictures to forward. The iPhone screens are real captures;
+  the Android ones are drawn in `source/screens.html`. They show the web address, so if it changes,
+  run `node docs/install/source/render.cjs <new address>` (needs Playwright) for Android and both
+  pictures, and record the iPhone steps again
 
 Pushes to `main` are built and deployed to GitHub Pages by `.github/workflows/pages.yml`.
