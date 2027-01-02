@@ -4,7 +4,7 @@
 // To switch it on, put your GoatCounter code here. It is the part before ".goatcounter.com"
 // in your GoatCounter address, e.g. 'glilot' for https://glilot.goatcounter.com.
 // While it is empty nothing is loaded and nothing is sent.
-var GOATCOUNTER_CODE = '';
+var GOATCOUNTER_CODE = 'glilot-nayedet';
 
 (function () {
   if (!GOATCOUNTER_CODE) return;
