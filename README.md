@@ -27,6 +27,8 @@ npm test            # Vitest unit tests
 - `src/export/` – text summary, PNG renderer, car SVG, share/download
 - `src/styles/` – CSS
 - `public/` – icons, web manifest and service worker (copied as-is)
+- `public/counter.js` – optional anonymous visit counter (GoatCounter). Set `GOATCOUNTER_CODE` at the
+  top of the file; while it is empty nothing is loaded or sent. It counts page opens only.
 - `public/install.html` – Hebrew install guide for iPhone and Android, served at `/install.html`
   and linked from the app header; has a button that shares its own link
 - `docs/install/` – the same guide as two pictures to forward. The iPhone screens are real captures;
